@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather & Packing Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero-panel">
+        <div>
+          <p class="eyebrow">Weather & Packing Planner</p>
+          <h1>Plan your day with confidence.</h1>
+        </div>
+        <div class="hero-actions">
+          <div class="theme-badge">
+            <span id="themeLabel">Clear & warm</span>
+          </div>
+          <button id="mobilePreviewButton" type="button" class="btn btn-secondary">Mobile preview</button>
+        </div>
+      </header>
+
+      <section class="search-panel card-panel">
+        <form id="searchForm" class="search-form">
+          <label class="search-label">
+            <span>Search city</span>
+            <input id="cityInput" type="text" placeholder="e.g. London" aria-label="City name" />
+          </label>
+          <div class="search-controls">
+            <button id="searchButton" type="submit" class="btn btn-primary">Search</button>
+            <button id="geoButton" type="button" class="btn btn-secondary">Use my location</button>
+          </div>
+        </form>
+
+        <div class="inline-controls">
+          <div class="unit-toggle" role="group" aria-label="Temperature units">
+            <button data-unit="metric" class="toggle-btn active">°C</button>
+            <button data-unit="imperial" class="toggle-btn">°F</button>
+          </div>
+          <p id="errorMessage" class="inline-error" aria-live="polite"></p>
+        </div>
+
+        <div id="historyContainer" class="history-panel" aria-label="Recent searches"></div>
+      </section>
+
+      <section id="alertPanel" class="alert-panel card-panel hidden" aria-live="polite">
+        <div class="card-header">
+          <h2 id="alertTitle">Weather alert</h2>
+        </div>
+        <ul id="alertList" class="alert-list"></ul>
+      </section>
+
+      <main class="dashboard-grid">
+        <section class="weather-card card-panel" aria-label="Current weather">
+          <div class="card-header">
+            <h2>Current weather</h2>
+            <span id="loadingIndicator" class="loading hidden">Loading…</span>
+          </div>
+          <div class="weather-main">
+            <div>
+              <p class="location" id="cityName">Search a city to start</p>
+              <p class="temperature" id="temperature">--</p>
+              <p class="condition" id="condition">--</p>
+            </div>
+            <img id="weatherIcon" src="" alt="Weather icon" class="weather-icon hidden" />
+          </div>
+          <div class="weather-details">
+            <div><strong>Humidity</strong><span id="humidity">--</span></div>
+            <div><strong>Wind</strong><span id="windSpeed">--</span></div>
+            <div><strong>Feels like</strong><span id="feelsLike">--</span></div>
+          </div>
+        </section>
+
+        <section class="packing-card card-panel" aria-label="Packing recommendations">
+          <div class="card-header">
+            <h2>Packing recommendations</h2>
+            <p id="packingSummary" class="summary">Ready when you are.</p>
+          </div>
+          <ul id="suggestionsList" class="suggestions-list"></ul>
+        </section>
+      </main>
+
+      <section class="forecast-panel card-panel" aria-label="3-day forecast">
+        <div class="card-header">
+          <h2>3-Day forecast</h2>
+        </div>
+        <div id="forecastCards" class="forecast-row"></div>
+      </section>
+
+      <footer class="footer-note">
+        <p>Powered by OpenWeatherMap. Add your API key in <code>script.js</code> to make it live.</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
